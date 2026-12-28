@@ -40,15 +40,15 @@ The implementation brings together the forecasting pipeline, agent orchestration
 
 ## Evidence and limits
 
-**Evidence checked October 14, 2026.** The latest committed EPL walk-forward report evaluates **1,520 matches across four folds**, using the 2019/20–2024/25 source seasons. This documentation refresh does not rerun the backtest. Lower log loss is better:
+**Evidence checked October 14, 2026; backtest rerun December 27, 2026.** The committed EPL walk-forward report evaluates **1,520 matches across four folds**, using the 2019/20–2024/25 source seasons. The rerun replaces an earlier model log loss of 1.0229, printed before a change to the calibrator's probability floor. Lower log loss is better:
 
 | Forecaster | Log loss |
 | --- | ---: |
 | Closing-market baseline | **0.9407** |
-| Market-anchored model | 1.0229 |
+| Market-anchored model | 1.0380 |
 | Naive baseline | 1.0652 |
 
-The model improves on the naive baseline and trails the closing market. Empirical conformal coverage is **86.9% against a 90% target**. These results support a bounded historical comparison, not a claim of profitable forecasting or guaranteed future coverage. [Protocol, folds, and results](docs/backtest_epl.md).
+The model improves on the naive baseline overall, not in every season (2023/24 is slightly worse), and trails the closing market in all four. Empirical conformal coverage is **86.9% against a 90% target**. These results support a bounded historical comparison, not a claim of profitable forecasting or guaranteed future coverage. [Protocol, folds, and results](docs/backtest_epl.md).
 
 The golden agent tasks use deterministic backends. Their published success and latency numbers do not establish live-provider reliability. RL transfer experiments, historical reports, and fixture visualizations remain in the [engineering reference](docs/engineering-reference.md); the hosted synthetic model is not their deployment result.
 

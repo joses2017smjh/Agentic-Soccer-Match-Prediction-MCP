@@ -166,10 +166,10 @@ A single prediction fires 11 tool calls across 3 MCP servers in 239 ms. The arch
 | Forecaster | Log Loss | Brier | RPS |
 |---|---|---|---|
 | **Closing line (Pinnacle)** | **0.9407** | **0.5564** | **0.1907** |
-| Model (market-anchored) | 1.0229 | 0.5866 | 0.2028 |
+| Model (market-anchored) | 1.0380 | 0.5866 | 0.2028 |
 | Naive baseline | 1.0652 | 0.6446 | 0.2337 |
 
-The closing line wins -- reported honestly. The model uses the pre-close market as a base margin (B1), benchmarked against the actual closing line (B0). The model beats the naive baseline on every metric in every fold. Conformal coverage: 0.869 vs 0.90 target.
+The closing line wins -- reported honestly. The model uses the pre-close market as a base margin (B1), benchmarked against the actual closing line (B0). The model beats the naive baseline on every metric overall; by season it trails on log loss in 2023-24. Conformal coverage: 0.869 vs 0.90 target.
 
 ### World Cup 2026 -- 102 live tournament matches
 
@@ -430,7 +430,7 @@ python -m scripts.run_tournament --policies favourite,random,abstainer --seeds 2
 ## Honest Limitations
 
 - The served artifact bundle is the synthetic demo model. Real-data backtests use football-data.co.uk; live odds/squads/news remain demo backends.
-- The closing line wins on EPL data (0.9407 vs 1.0229 log loss). Prior versions used pre-close prices as the benchmark; the actual closing line is sharper. This system's value is calibrated structure, not out-predicting Pinnacle.
+- The closing line wins on EPL data (0.9407 vs 1.0380 log loss). Prior versions used pre-close prices as the benchmark; the actual closing line is sharper. This system's value is calibrated structure, not out-predicting Pinnacle.
 - The 100% golden-set score reflects deterministic backends. Live providers will make it interesting.
 - New MCP servers extend reasoning immediately, but trained models cannot consume features they never saw.
 
