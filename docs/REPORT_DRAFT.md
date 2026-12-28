@@ -256,7 +256,7 @@ Trained and walked forward on **real matches and real closing odds** from footba
 | model (XGBoost + guarded isotonic) | 1.0383 | 0.5874 | 0.2035 |
 | naive baseline | 1.0652 | 0.6446 | 0.2337 |
 
-**The closing line wins — reported, as promised.** The model beats the naive baseline on every metric in every fold and loses to the close in every fold: the market is the stronger forecaster, and this system's value is calibrated structure (consistent grids, uncertainty sets, availability propagation), not out-predicting Pinnacle. Empirical conformal coverage: **0.888 vs the 0.90 target** — mild undercoverage from temporal drift (teams change between seasons; exchangeability bends), reported rather than hidden. The suggestion layer settled at payable closing odds returns **−1.8% ROI over 1,795 flagged bets**: betting into the close with a close-anchored model doesn't clear the vig, exactly as theory predicts.
+**The closing line wins — reported, as promised.** The model beats the naive baseline on every metric overall (in 2023-24 it trails on log loss) and loses to the close in every fold: the market is the stronger forecaster, and this system's value is calibrated structure (consistent grids, uncertainty sets, availability propagation), not out-predicting Pinnacle. Empirical conformal coverage: **0.888 vs the 0.90 target** — mild undercoverage from temporal drift (teams change between seasons; exchangeability bends), reported rather than hidden. The suggestion layer settled at payable closing odds returns **−1.8% ROI over 1,795 flagged bets**: betting into the close with a close-anchored model doesn't clear the vig, exactly as theory predicts.
 
 ### World Cup 2026 — predicting the live tournament (`python -m scripts.wc26_predict --ablate`)
 

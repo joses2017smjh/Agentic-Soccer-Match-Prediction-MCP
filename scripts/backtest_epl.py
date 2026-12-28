@@ -200,6 +200,14 @@ def main() -> None:
         "zero trees the model reproduces the market exactly; every tree must "
         "earn its log-loss reduction on top of the market.",
         "",
+        "**Recalculated (December 27, 2026):** the version of this report "
+        "committed on August 25 gave the model a log loss of 1.0229. The "
+        "same day the floor under isotonic probabilities went from 1e-6 to "
+        "1e-8 (`src/models/calibration.py`) and the report was not run "
+        "again. In five matches the result that happened had been given "
+        "probability zero, so log loss moves with the floor. No other "
+        "number in this report changed.",
+        "",
         "## Forecaster comparison (identical match set)",
         "",
         summary.round(4).to_markdown(),
@@ -218,9 +226,12 @@ def main() -> None:
         coverage.round(3).to_markdown(index=False),
         "",
         f"Weighted empirical coverage: **{overall_cov:.3f}** "
-        f"(target {1 - ALPHA:.2f}). Coverage materially below target would "
-        "indicate exchangeability breakdown (temporal drift); at/above "
-        "target the guarantee holds on real data.",
+        f"(target {1 - ALPHA:.2f}). "
+        + ("The observed coverage is below the nominal target. "
+           if overall_cov < 1 - ALPHA else
+           "The observed coverage is at or above the nominal target. ")
+        + "This historical evaluation does not establish a coverage "
+        "guarantee for future seasons.",
         "",
         "## Suggestion-layer ROI (settled at payable closing odds)",
         "",
